@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Feedback Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        form {
+            width: 400px;
+            padding: 15px;
+            border: 1px solid #333;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        button {
+            margin-top: 15px;
+        }
+        #successMsg {
+            color: green;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Student Feedback Form</h2>
+
+<form id="feedbackForm">
+    <label>
+        Name:
+        <input type="text" id="name">
+    </label>
+
+    <label>
+        Course:
+        <input type="text" id="course">
+    </label>
+
+    <label>
+        Rating (1–5):
+        <input type="number" id="rating" min="1" max="5">
+    </label>
+
+    <label>
+        Comments:
+        <textarea id="comments"></textarea>
+    </label>
+
+    <label>
+        Upload File:
+        <input type="file" id="file">
+    </label>
+
+    <button type="submit">Submit</button>
+</form>
+
+<p id="successMsg"></p>
+
+<script>
+    document.getElementById("feedbackForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        let name = document.getElementById("name").value;
+        let course = document.getElementById("course").value;
+        let rating = document.getElementById("rating").value;
+        let comments = document.getElementById("comments").value;
+        let file = document.getElementById("file").files[0];
+
+        // Validation
+        if (name === "" || course === "" || rating === "" || comments === "" || !file) {
+            alert("All fields are required!");
+            return;
+        }
+
+        // Log data to console
+        console.log("Name:", name);
+        console.log("Course:", course);
+        console.log("Rating:", rating);
+        console.log("Comments:", comments);
+        console.log("File Name:", file.name);
+
+        // Success message
+        document.getElementById("successMsg").innerText =
+            "Feedback submitted successfully!";
+        
+        // Reset form
+        document.getElementById("feedbackForm").reset();
+    });
+</script>
+
+</body>
+</html>
